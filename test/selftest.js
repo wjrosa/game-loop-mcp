@@ -64,6 +64,14 @@ const check = (label, ok, detail) => {
 
   r = await tool('exec', { commands: ['ping', 'help'] });
   check('exec ping + help', /pong/.test(r.text) && /arm/.test(r.text), r.text.split('\n').slice(0, 3).join('\n'));
+  const pingLine = r.text.split('\n')[1] || '';
+  // Single-number keys must use "." for decimals (a comma is fine in tuples such as pos=300,160).
+  check('ping numbers are culture-invariant (no "time=1,5")', !/\b(time|fps|timeScale|uptime|frame)=[^ ]*,/.test(pingLine), pingLine);
+  for (let i = 3; i < process.argv.length; i++) {
+    if (process.argv[i] !== '--read') continue;
+    r = await tool('exec', { commands: [process.argv[i + 1]] });
+    check(`read command: ${process.argv[i + 1]}`, !/error:/.test(r.text), r.text);
+  }
 
   if (isDemo) {
     r = await tool('exec', { commands: 'move 40 0' });

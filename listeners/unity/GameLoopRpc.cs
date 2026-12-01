@@ -168,9 +168,10 @@ public sealed class GameLoopRpc : MonoBehaviour
             return string.Join("\n", rows);
         }, "list the commands");
 
-        Register("ping", _ =>
-            $"pong pid={Pid()} scene={SceneManager.GetActiveScene().name} " +
-            $"frame={Time.frameCount} fps={fps:0} time={Time.time:0.0} timeScale={Time.timeScale} write={(armed ? "armed" : "off")}",
+        // Numbers are formatted culture-invariant: a German or Brazilian machine would otherwise
+        // print time=1,5 and break every key=value parser and wait regex.
+        Register("ping", _ => FormattableString.Invariant(
+            $"pong pid={Pid()} scene={SceneManager.GetActiveScene().name} frame={Time.frameCount} fps={fps:0} time={Time.time:0.0} timeScale={Time.timeScale} write={(armed ? "armed" : "off")}"),
             "liveness and basic state (key=value)");
 
         Register("arm", args =>
@@ -199,7 +200,7 @@ public sealed class GameLoopRpc : MonoBehaviour
             foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
                 foreach (var t in root.GetComponentsInChildren<Transform>(true))
                     if ((filter == null || t.name.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0) && rows.Count < 200)
-                        rows.Add($"{Path(t)}{(t.gameObject.activeInHierarchy ? "" : " (inactive)")} pos={t.position}");
+                        rows.Add($"{Path(t)}{(t.gameObject.activeInHierarchy ? "" : " (inactive)")} pos={V(t.position)}");
             return rows.Count == 0 ? "(none)" : string.Join("\n", rows);
         }, "objects [filter]: GameObjects in the active scene (max 200)");
 
@@ -211,13 +212,13 @@ public sealed class GameLoopRpc : MonoBehaviour
             var t = go.transform;
             var comps = new List<string>();
             foreach (var c in go.GetComponents<Component>()) comps.Add(c == null ? "(missing script)" : c.GetType().Name);
-            return $"{Path(t)} active={go.activeInHierarchy} pos={t.position} rot={t.eulerAngles} scale={t.localScale}\ncomponents: {string.Join(", ", comps)}";
+            return $"{Path(t)} active={go.activeInHierarchy} pos={V(t.position)} rot={V(t.eulerAngles)} scale={V(t.localScale)}\ncomponents: {string.Join(", ", comps)}";
         }, "find <name|path>: one GameObject's transform and components");
 
         Register("timescale", args =>
         {
             if (args.Length > 0) Time.timeScale = float.Parse(args[0], System.Globalization.CultureInfo.InvariantCulture);
-            return $"timeScale={Time.timeScale}";
+            return FormattableString.Invariant($"timeScale={Time.timeScale}");
         }, "timescale <x>: speed the game up or freeze it (0)", write: true);
 
         Register("load", args =>
@@ -238,6 +239,8 @@ public sealed class GameLoopRpc : MonoBehaviour
     }
 
     static string Path(Transform t) => t.parent == null ? t.name : Path(t.parent) + "/" + t.name;
+
+    static string V(Vector3 v) => FormattableString.Invariant($"{v.x:0.###},{v.y:0.###},{v.z:0.###}");
 
     // The server uses pid= to find the window and to close it; not every platform exposes it.
     static string Pid()

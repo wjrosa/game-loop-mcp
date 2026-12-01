@@ -12,7 +12,7 @@ public class DemoSpinner : MonoBehaviour
         GameLoopRpc.Register("spin", args =>
         {
             if (args.Length > 0) degreesPerSecond = float.Parse(args[0], System.Globalization.CultureInfo.InvariantCulture);
-            return $"spin={degreesPerSecond} angle={transform.eulerAngles.y:0}";
+            return System.FormattableString.Invariant($"spin={degreesPerSecond} angle={transform.eulerAngles.y:0}");
         }, "spin <degrees per second>: change the cube's speed", write: true);
 #endif
     }

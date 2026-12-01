@@ -48,7 +48,7 @@ try {
   } | ConvertTo-Json | Set-Content $config -Encoding ascii
 
   "== self-test against the build"
-  & node "$repo\test\selftest.js" $config --write 'spin 180'
+  & node "$repo\test\selftest.js" $config --read 'find Spinner' --read 'objects Spin' --read 'scene' --write 'spin 180'
   $code = $LASTEXITCODE
   if ($code -ne 0) { throw "selftest failed ($code)" }
   "Unity end-to-end: passed"
