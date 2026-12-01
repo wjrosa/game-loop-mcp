@@ -1,0 +1,12 @@
+{
+  "name": "game-loop-mcp",
+  "version": "1.0.0",
+  "description": "MCP server that lets an AI agent launch, drive, screenshot and close a development build of your game, through a tiny in-game listener.",
+  "bin": { "game-loop-mcp": "server/game-loop-mcp.js" },
+  "scripts": { "test": "node test/selftest.js" },
+  "files": ["server/", "listeners/", "PROTOCOL.md"],
+  "engines": { "node": ">=16" },
+  "keywords": ["mcp", "model-context-protocol", "game-development", "unity", "testing", "ai-agents", "claude-code"],
+  "repository": { "type": "git", "url": "https://github.com/wjrosa/game-loop-mcp.git" },
+  "license": "MIT"
+}

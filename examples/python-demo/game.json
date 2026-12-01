@@ -1,0 +1,10 @@
+{
+  "prefix": "demo",
+  "title": "the game-loop-mcp demo",
+  "exe": "python",
+  "args": ["demo_game.py"],
+  "cwd": ".",
+  "port": 47817,
+  "log": "demo_game.log",
+  "launchTimeoutSeconds": 30
+}
