@@ -1,5 +1,7 @@
 # game-loop-mcp
 
+[![wjrosa/game-loop-mcp MCP server](https://glama.ai/mcp/servers/wjrosa/game-loop-mcp/badges/score.svg)](https://glama.ai/mcp/servers/wjrosa/game-loop-mcp)
+
 Let an AI coding agent **run your game and look at it**: launch a development build, ask it questions, drive
 it, wait for a state, screenshot it, read its log and close it. The agent can then check its own change in
 the real game before handing the work back, instead of editing code and hoping.
@@ -122,6 +124,13 @@ adds the listener and a one-scene demo, makes a Development Build, and runs the 
 The server runs anywhere Node does. Window capture (the fallback when a listener has no `shot`) and the
 polite close via `CloseMainWindow` are Windows features. On macOS and Linux, close sends `SIGTERM`, and
 screenshots need the listener's `shot` (the Unity one has it).
+
+## Listed on Glama
+
+[![wjrosa/game-loop-mcp MCP server](https://glama.ai/mcp/servers/wjrosa/game-loop-mcp/badges/card.svg)](https://glama.ai/mcp/servers/wjrosa/game-loop-mcp)
+
+game-loop-mcp is listed in the [Glama MCP server directory](https://glama.ai/mcp/servers/wjrosa/game-loop-mcp): browse its tools and check its
+quality score there before you install it.
 
 ## License
 
